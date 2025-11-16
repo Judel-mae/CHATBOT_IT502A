@@ -1,0 +1,335 @@
+/* ======= GLASSMORPHISM CHAT DESIGN ======= */
+
+
+body {
+    background: linear-gradient(to bottom, #008080, #00d0d0, #ffffff); 
+    background-attachment: fixed; 
+    color: #333333;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #1a1a1a;
+    margin: 5px 0;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+h4 {
+    color: #6a6a6a;
+    margin: 0;
+    font-weight: normal;
+    font-size: 0.95rem;
+}
+
+/* ---------- CHAT BOX (Glassmorphism Effect) ---------- */
+#chatbox {
+    width: 90%;
+    max-width: 800px;
+    /* Glassmorphism background - slightly more transparent for the light background */
+    background: rgba(255, 255, 255, 0.4); 
+    backdrop-filter: blur(20px); /* Increased blur for stronger effect */
+    -webkit-backdrop-filter: blur(20px); 
+    border-radius: 16px;
+    /* Border: Very subtle white line to define the glass edge */
+    border: 1px solid rgba(255, 255, 255, 0.6); 
+    /* Shadow adjusted for light theme */
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.1); 
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ---------- CHAT MESSAGES ---------- */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 75px;
+    scrollbar-width: thin;
+    scrollbar-color: #00d0d0 #ffffff; 
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-messages::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 4px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #00d0d0; 
+    border-radius: 4px;
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #00aaaa;
+}
+
+/* ---------- CHAT BUBBLES ---------- */
+.user-message, .ai-message {
+    width: fit-content;
+    max-width: 65%;
+    margin: 15px 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    font-size: 15px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+/* User Message Bubble (Light Blue Gradient) */
+.user-message {
+    margin-left: auto;
+    /* Gradient color from the image */
+    background: linear-gradient(135deg, #4da6ff, #00c6ff); 
+    color: #ffffff;
+    border-bottom-right-radius: 4px; /* Flatter edge next to the profile area */
+}
+
+/* AI Message Bubble (Grey/Opaque Glass) */
+.ai-message {
+    /* Opaque grey/white from the design */
+    background: rgba(255, 255, 255, 0.6);
+    color: #333333;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-bottom-left-radius: 4px; /* Flatter edge next to the profile area */
+}
+
+/* Specific AI Message for code/lists (Darker grey from design) */
+.ai-message.specific {
+    background: rgba(100, 100, 100, 0.7); /* Darker grey background */
+    color: #ffffff;
+    border: none;
+}
+
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- INPUT AREA (Minimal Glassmorphism Effect) ---------- */
+.enterMessage {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    /* More solid background for better input readability */
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-top: 1px solid rgba(200, 200, 200, 0.5); 
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#userInput {
+    flex: 1;
+    padding: 12px 14px;
+    /* Solid white input field as seen in the design */
+    border: 1px solid #cccccc; 
+    border-radius: 8px;
+    background-color: #ffffff; 
+    color: #1736e1; 
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+#userInput:focus {
+    border-color: #00c6ff; /* Focus color matching the theme */
+    box-shadow: 0 0 0 2px rgba(0, 198, 255, 0.3);
+}
+
+#sendButton {
+    /* Send button color matching the user bubble/design */
+    background-color: #00c6ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s;
+}
+
+#sendButton:hover {
+    background-color: #00a0e0;
+    transform: scale(1.03);
+}
+
+#sendButton:active {
+    transform: scale(0.98);
+}
+
+#sendButton:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+}
+
+#userMessage { display: none; }
+
+/* The separate #AIresponse section (if used outside bubbles) */
+#AIresponse {
+    width: fit-content;
+    max-width: 60%;
+    margin: 20px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #333333;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    overflow-y: auto;
+    word-wrap: break-word;
+}
+
+
+
+.ai-message h1,
+.user-message h1 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+    color: inherit; 
+    font-weight: 600;
+}
+
+.ai-message h2,
+.user-message h2 {
+    font-size: 1.25rem;
+    margin: 10px 0;
+    color: inherit; 
+    font-weight: 600;
+}
+
+.ai-message h3,
+.user-message h3 {
+    font-size: 1.1rem;
+    margin: 8px 0;
+    color: inherit; 
+    font-weight: 600;
+}
+
+.ai-message p,
+.user-message p {
+    margin: 6px 0;
+    line-height: 1.6;
+}
+
+.ai-message ul,
+.user-message ul {
+    margin: 10px 0 10px 20px;
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+.ai-message ol,
+.user-message ol {
+    margin: 10px 0 10px 20px;
+    padding-left: 20px;
+    list-style-type: decimal;
+}
+
+.ai-message li,
+.user-message li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+}
+
+.ai-message strong,
+.user-message strong {
+    color: inherit;
+}
+
+.ai-message em,
+.user-message em {
+    color: inherit;
+    font-style: italic;
+}
+
+.ai-message pre,
+.user-message pre {
+    /* Code block for the white/grey AI message bubble */
+    background: #f7f7f7;
+    padding: 12px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-size: 14px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Override code block for the specific DARK GREY AI message bubble */
+.ai-message.specific pre {
+    background: rgba(40, 40, 40, 0.8); 
+    border: 1px solid rgba(60, 60, 60, 0.8);
+}
+
+.ai-message code,
+.user-message code {
+    font-family: "Consolas", monospace;
+    color: #c92c2c;
+}
+
+/* Ensure code within the specific DARK GREY bubble is light */
+.ai-message.specific code {
+    color: #a0f0a0; /* Light green for code contrast */
+}
+
+
+/* ---------- BULLET LIST SUPPORT FOR RECIPES ---------- */
+.ai-message ul,
+.user-message ul {
+    margin: 10px 0 10px 20px;
+    padding-left: 22px;
+    list-style-type: disc;
+}
+
+.ai-message ol,
+.user-message ol {
+    margin: 10px 0 10px 20px;
+    padding-left: 22px;
+    list-style-type: decimal;
+}
+
+.ai-message li,
+.user-message li {
+    margin-bottom: 6px;
+    line-height: 1.6;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <link rel="stylesheet" href="style.css"> 
+    <title>Document</title> 
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script> 
+</head> 
+<body> 
+    <div class="header"> 
+        <img src="robot.png"> 
+        <div class="title-group"> 
+            <h1>AI Chatbot</h1> 
+            <h4>Your personal AI assistant</h4> 
+        </div> 
+    </div> 
+    <div id="chatbox"> 
+        <div class="chat-messages"> 
+            <div id="AIresponse">Hi — I'm your chatbot, here to serve you 🤖</div> 
+            <div id="userMessage"></div> 
+        </div> 
+        <div class="enterMessage"> 
+            <input type="text" id="userInput" placeholder="Type your message here..."> 
+            <button id="sendButton">Send</button> 
+        </div> 
+    </div> 
+    <script src="Functions.js"></script> 
+</body> 
+</html>
